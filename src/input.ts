@@ -1,16 +1,16 @@
 import type {
-  DesktopCodePluginAction,
-  DesktopPluginFieldDefinition,
-} from "@bitsentry/plugin-sdk";
+  DesktopCodeConnectorAction,
+  DesktopConnectorFieldDefinition,
+} from "@bitsentry/connector-sdk";
 import {
   isPlainRecord,
   readOptionalString,
-} from "@bitsentry/plugin-sdk/parsers";
+} from "@bitsentry/connector-sdk/parsers";
 import {
   RESERVED_OBJECT_KEYS,
-  pluginField,
-  type PluginFieldOptions,
-} from "@bitsentry/plugin-sdk/runtime";
+  connectorField,
+  type ConnectorFieldOptions,
+} from "@bitsentry/connector-sdk/runtime";
 
 type Input = Record<string, unknown>;
 
@@ -26,18 +26,18 @@ interface PreparedRequest {
   idempotencyKey?: string;
 }
 
-export type WorkosActionSpec = Omit<DesktopCodePluginAction, "execute"> & {
+export type WorkosActionSpec = Omit<DesktopCodeConnectorAction, "execute"> & {
   prepare: (input: Input) => PreparedRequest;
 };
 
 interface Param {
-  field: DesktopPluginFieldDefinition;
+  field: DesktopConnectorFieldDefinition;
   max?: number;
   allowed?: readonly string[];
   parse?: (raw: unknown) => unknown;
 }
 
-type FieldOpts = Omit<PluginFieldOptions, "type" | "enumValues"> & {
+type FieldOpts = Omit<ConnectorFieldOptions, "type" | "enumValues"> & {
   label?: string;
   enumValues?: readonly string[];
 };
@@ -248,12 +248,12 @@ function readParam(param: Param, input: Input): unknown {
 
 function makeField(
   key: string,
-  type: PluginFieldOptions["type"],
+  type: ConnectorFieldOptions["type"],
   arg: ParamArg = {},
-): DesktopPluginFieldDefinition {
+): DesktopConnectorFieldDefinition {
   const opts: FieldOpts = typeof arg === "string" ? { description: arg } : arg;
   const { label, enumValues, ...rest } = opts;
-  return pluginField(key, label ?? humanize(key), {
+  return connectorField(key, label ?? humanize(key), {
     ...rest,
     type,
     ...(enumValues === undefined ? {} : { enumValues: [...enumValues] }),
@@ -349,7 +349,7 @@ export const IDEMPOTENCY_KEY: Param = str(
   "Optional unique string sent in the Idempotency-Key header to prevent duplicate writes on retry.",
 );
 
-const CONFIRM_DELETE_FIELD = pluginField("confirm", "Confirm deletion", {
+const CONFIRM_DELETE_FIELD = connectorField("confirm", "Confirm deletion", {
   type: "boolean",
   required: true,
   description: "Must be true to permanently delete this resource.",
@@ -407,7 +407,7 @@ export function action(
     }
     pathKeys.add(key);
   }
-  const fields: DesktopPluginFieldDefinition[] = [];
+  const fields: DesktopConnectorFieldDefinition[] = [];
   const valueParams: Param[] = [];
   let hasIdempotency = false;
   for (const entry of params) {

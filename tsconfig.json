@@ -1,5 +1,5 @@
 {
-  "extends": "@bitsentry/plugin-sdk/tsconfig.base.json",
+  "extends": "@bitsentry/connector-sdk/tsconfig.base.json",
   "compilerOptions": {
     "types": ["node", "vitest/globals"]
   },

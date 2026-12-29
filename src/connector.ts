@@ -1,29 +1,29 @@
 import type {
-  DesktopCodePlugin,
-  DesktopPluginCodeActionContext,
-  DesktopPluginCodeActionHandlerResult,
-} from "@bitsentry/plugin-sdk";
+  DesktopCodeConnector,
+  DesktopConnectorCodeActionContext,
+  DesktopConnectorCodeActionHandlerResult,
+} from "@bitsentry/connector-sdk";
 import {
   DEFAULT_HTTP_TIMEOUT_MS,
   DEFAULT_MAX_BODY_BYTES,
-  PluginHttpBodyLimitError,
+  ConnectorHttpBodyLimitError,
   checkOperationDeadline,
   deadlineSignal,
   parseJsonSafely,
   readBoundedText,
   redactText,
-} from "@bitsentry/plugin-sdk/http";
+} from "@bitsentry/connector-sdk/http";
 import {
   isPlainRecord,
   readOptionalString,
   readRecordArray,
   readString,
-} from "@bitsentry/plugin-sdk/parsers";
+} from "@bitsentry/connector-sdk/parsers";
 import {
-  pluginError,
-  pluginField,
-  pluginSuccess,
-} from "@bitsentry/plugin-sdk/runtime";
+  connectorError,
+  connectorField,
+  connectorSuccess,
+} from "@bitsentry/connector-sdk/runtime";
 
 import { ALL_ACTION_SPECS } from "./actions";
 import { isQueryPrimitive, type WorkosActionSpec } from "./input";
@@ -123,7 +123,7 @@ interface PreparedCall {
 }
 
 function resolveSignal(
-  operation: DesktopPluginCodeActionContext["operation"],
+  operation: DesktopConnectorCodeActionContext["operation"],
 ): AbortSignal {
   if (checkOperationDeadline(operation) === undefined) {
     const { signal, remainingMs } = deadlineSignal(
@@ -139,7 +139,7 @@ function resolveSignal(
 }
 
 function prepareCall(
-  context: DesktopPluginCodeActionContext,
+  context: DesktopConnectorCodeActionContext,
   actionId: string,
   prepare: WorkosActionSpec["prepare"],
 ): PreparedCall {
@@ -182,13 +182,13 @@ function prepareCall(
 }
 
 function describeTransportFailure(
-  context: DesktopPluginCodeActionContext,
+  context: DesktopConnectorCodeActionContext,
   actionId: string,
   call: PreparedCall,
   error: unknown,
 ): string {
   let reason = "could not reach api.workos.com";
-  if (error instanceof PluginHttpBodyLimitError) {
+  if (error instanceof ConnectorHttpBodyLimitError) {
     reason = `answered with a body larger than ${String(error.maxBytes)} bytes`;
   } else if (context.operation?.signal?.aborted === true) {
     reason = "was cancelled";
@@ -201,10 +201,10 @@ function describeTransportFailure(
 }
 
 async function executeWorkosRequest(
-  context: DesktopPluginCodeActionContext,
+  context: DesktopConnectorCodeActionContext,
   actionId: string,
   prepare: WorkosActionSpec["prepare"],
-): Promise<DesktopPluginCodeActionHandlerResult> {
+): Promise<DesktopConnectorCodeActionHandlerResult> {
   const call = prepareCall(context, actionId, prepare);
   let response: Response;
   let text: string;
@@ -212,7 +212,7 @@ async function executeWorkosRequest(
     response = await fetch(call.url, call.init);
     if (response.status >= 300 && response.status < 400) {
       await response.body?.cancel().catch(() => undefined);
-      return pluginError(
+      return connectorError(
         response.status,
         `WorkOS ${actionId} answered with a redirect (HTTP ${String(response.status)}). BitSentry does not follow redirects from WorkOS.`,
       );
@@ -234,30 +234,30 @@ async function executeWorkosRequest(
     const prefix = `WorkOS ${actionId} failed (HTTP ${String(status)})`;
     const summary = detail.length > 0 ? `${prefix}: ${detail}` : prefix;
     if (status === 429) {
-      return pluginError(status, summary, {
+      return connectorError(status, summary, {
         retryAfter: response.headers.get("retry-after"),
       });
     }
-    return pluginError(status, summary);
+    return connectorError(status, summary);
   }
 
   const empty = text.trim().length === 0;
   const parsed = empty ? { ok: true, value: null } : parseJsonSafely(text);
   if (!parsed.ok) {
-    return pluginSuccess(
+    return connectorSuccess(
       `WorkOS ${actionId} succeeded, but its response was not JSON`,
       null,
       status,
     );
   }
-  return pluginSuccess(
+  return connectorSuccess(
     buildSuccessSummary(actionId, parsed.value),
     parsed.value,
     status,
   );
 }
 
-const plugin: DesktopCodePlugin = {
+const connector: DesktopCodeConnector = {
   type: "data_source",
   id: "workos",
   name: "WorkOS",
@@ -266,7 +266,7 @@ const plugin: DesktopCodePlugin = {
     "Manage WorkOS organizations, users, memberships, invitations, SSO, Directory Sync, Audit Logs, and Admin Portal links.",
   auth: {
     fields: [
-      pluginField("apiKey", "WorkOS API key", {
+      connectorField("apiKey", "WorkOS API key", {
         placeholder: "sk_...",
         required: true,
         secret: true,
@@ -279,5 +279,5 @@ const plugin: DesktopCodePlugin = {
   })),
 };
 
-export { plugin };
-export default plugin;
+export { connector };
+export default connector;
