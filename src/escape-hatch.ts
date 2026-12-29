@@ -1,5 +1,5 @@
-import { isPlainRecord } from "@bitsentry/plugin-sdk/parsers";
-import { pluginField } from "@bitsentry/plugin-sdk/runtime";
+import { isPlainRecord } from "@bitsentry/connector-sdk/parsers";
+import { connectorField } from "@bitsentry/connector-sdk/runtime";
 
 import {
   HTTP_METHODS,
@@ -23,14 +23,14 @@ const API_GET_REFUSED_PREFIXES = [
 
 const WHITESPACE_OR_CONTROL_PATTERN = /[\s\p{Cc}]/u;
 
-const PATH_FIELD = pluginField("path", "API path", {
+const PATH_FIELD = connectorField("path", "API path", {
   required: true,
   placeholder: "/organizations",
   description:
     'Relative path starting with "/". Do not include query strings or hostnames.',
 });
 
-const QUERY_FIELD = pluginField("query", "Query parameters", {
+const QUERY_FIELD = connectorField("query", "Query parameters", {
   type: "json",
   description:
     "Optional JSON object of string, number, boolean, or primitive array values.",
@@ -157,18 +157,18 @@ export const ESCAPE_HATCH_ACTIONS: readonly WorkosActionSpec[] = [
     description: "Send a custom HTTP request to any relative WorkOS API path.",
     riskLevel: "write",
     fields: [
-      pluginField("method", "HTTP method", {
+      connectorField("method", "HTTP method", {
         required: true,
         enumValues: [...HTTP_METHODS],
       }),
       PATH_FIELD,
       QUERY_FIELD,
-      pluginField("body", "Request body", {
+      connectorField("body", "Request body", {
         type: "json",
         description: "Optional JSON payload for POST, PUT, PATCH, or DELETE.",
       }),
       IDEMPOTENCY_KEY.field,
-      pluginField("confirm", "Confirm deletion", {
+      connectorField("confirm", "Confirm deletion", {
         type: "boolean",
         description: "Must be true when method is DELETE.",
       }),

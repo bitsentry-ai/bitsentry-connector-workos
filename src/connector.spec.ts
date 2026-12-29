@@ -1,22 +1,22 @@
 import {
-  assertPluginManifestSafety,
-  desktopCodePluginSchema,
-  toPluginDescriptor,
-  type DesktopPluginCodeActionContext,
-  type DesktopPluginOperationContext,
-} from "@bitsentry/plugin-sdk";
+  assertConnectorManifestSafety,
+  desktopCodeConnectorSchema,
+  toConnectorDescriptor,
+  type DesktopConnectorCodeActionContext,
+  type DesktopConnectorOperationContext,
+} from "@bitsentry/connector-sdk";
 import { afterEach, describe, expect, it, vi, type Mock } from "vitest";
 
 import { action, req } from "./input";
-import { plugin } from "./plugin";
+import { connector } from "./connector";
 
 const TEST_API_KEY = "sk_test_secret_value_12345";
 
 const TEST_HOST = {
-  pluginRoot: "/tmp/workos-plugin",
-  entryPath: "/tmp/workos-plugin/dist/plugin.js",
-  localPluginDirectories: [],
-  reloadPlugins: () => Promise.resolve(),
+  connectorRoot: "/tmp/workos-connector",
+  entryPath: "/tmp/workos-connector/dist/connector.js",
+  localConnectorDirectories: [],
+  reloadConnectors: () => Promise.resolve(),
 };
 
 function makeContext(
@@ -24,11 +24,11 @@ function makeContext(
   input: Record<string, unknown>,
   options: {
     auth?: Record<string, unknown>;
-    operation?: DesktopPluginOperationContext;
+    operation?: DesktopConnectorOperationContext;
   } = {},
-): DesktopPluginCodeActionContext {
+): DesktopConnectorCodeActionContext {
   return {
-    pluginId: plugin.id,
+    connectorId: connector.id,
     actionId,
     auth: options.auth ?? { apiKey: TEST_API_KEY },
     input,
@@ -42,10 +42,12 @@ function executeAction(
   input: Record<string, unknown>,
   options: {
     auth?: Record<string, unknown>;
-    operation?: DesktopPluginOperationContext;
+    operation?: DesktopConnectorOperationContext;
   } = {},
 ) {
-  const action = plugin.actions.find((candidate) => candidate.id === actionId);
+  const action = connector.actions.find(
+    (candidate) => candidate.id === actionId,
+  );
   if (action === undefined) {
     throw new Error(`Missing test action ${actionId}`);
   }
@@ -87,13 +89,13 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("workos plugin", () => {
-  it("passes desktopCodePluginSchema with unique action IDs", () => {
-    const parsed = desktopCodePluginSchema.parse(plugin);
+describe("workos connector", () => {
+  it("passes desktopCodeConnectorSchema with unique action IDs", () => {
+    const parsed = desktopCodeConnectorSchema.parse(connector);
     const ids = parsed.actions.map((action) => action.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(() => {
-      assertPluginManifestSafety(toPluginDescriptor(plugin));
+      assertConnectorManifestSafety(toConnectorDescriptor(connector));
     }).not.toThrow();
   });
 

@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@bitsentry/plugin-sdk':
-        specifier: https://github.com/bitsentry-ai/bitsentry-plugin-sdk/releases/download/v0.3.0/bitsentry-plugin-sdk-0.3.0.tgz
-        version: https://github.com/bitsentry-ai/bitsentry-plugin-sdk/releases/download/v0.3.0/bitsentry-plugin-sdk-0.3.0.tgz(@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(vitest@4.1.12(@types/node@25.9.13)(vite@8.4.2(@types/node@25.9.13)(jiti@2.7.0)(yaml@2.9.1))))(eslint-plugin-sonarjs@4.2.3(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-unicorn@68.0.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(globals@17.15.0)(typescript-eslint@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))
+      '@bitsentry/connector-sdk':
+        specifier: https://github.com/bitsentry-ai/bitsentry-connector-sdk/releases/download/v0.4.0/bitsentry-connector-sdk-0.4.0.tgz
+        version: https://github.com/bitsentry-ai/bitsentry-connector-sdk/releases/download/v0.4.0/bitsentry-connector-sdk-0.4.0.tgz(@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(vitest@4.1.12(@types/node@25.9.13)(vite@8.4.2(@types/node@25.9.13)(jiti@2.7.0)(yaml@2.9.1))))(eslint-plugin-sonarjs@4.2.3(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-unicorn@68.0.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(globals@17.15.0)(typescript-eslint@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -55,9 +55,9 @@ packages:
     resolution: {integrity: sha512-AG+olLB+teKhkQ2WYJeaZqJwNLjtWTz1waQIP/tEYITzVzpdHLP7IXx2c/bH2JTsNCgvWlkqdCv91xcb8lul8Q==}
     engines: {node: '>=6.9.0'}
 
-  '@bitsentry/plugin-sdk@https://github.com/bitsentry-ai/bitsentry-plugin-sdk/releases/download/v0.3.0/bitsentry-plugin-sdk-0.3.0.tgz':
-    resolution: {integrity: sha512-1pJ3E+SJZ7UiuTMGbaMFZLhU8FLciHEXgT9SAdFVC4TGZZ3iggg8ZpUHb7TqzzanAba+M46bJJOI9PJMFD5r5g==, tarball: https://github.com/bitsentry-ai/bitsentry-plugin-sdk/releases/download/v0.3.0/bitsentry-plugin-sdk-0.3.0.tgz}
-    version: 0.3.0
+  '@bitsentry/connector-sdk@https://github.com/bitsentry-ai/bitsentry-connector-sdk/releases/download/v0.4.0/bitsentry-connector-sdk-0.4.0.tgz':
+    resolution: {tarball: https://github.com/bitsentry-ai/bitsentry-connector-sdk/releases/download/v0.4.0/bitsentry-connector-sdk-0.4.0.tgz}
+    version: 0.4.0
     engines: {node: '>=22.12.0'}
     hasBin: true
     peerDependencies:
@@ -1371,7 +1371,7 @@ snapshots:
 
   '@babel/helper-validator-identifier@7.29.17': {}
 
-  '@bitsentry/plugin-sdk@https://github.com/bitsentry-ai/bitsentry-plugin-sdk/releases/download/v0.3.0/bitsentry-plugin-sdk-0.3.0.tgz(@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(vitest@4.1.12(@types/node@25.9.13)(vite@8.4.2(@types/node@25.9.13)(jiti@2.7.0)(yaml@2.9.1))))(eslint-plugin-sonarjs@4.2.3(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-unicorn@68.0.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(globals@17.15.0)(typescript-eslint@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))':
+  '@bitsentry/connector-sdk@https://github.com/bitsentry-ai/bitsentry-connector-sdk/releases/download/v0.4.0/bitsentry-connector-sdk-0.4.0.tgz(@eslint/js@10.0.1(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0))(vitest@4.1.12(@types/node@25.9.13)(vite@8.4.2(@types/node@25.9.13)(jiti@2.7.0)(yaml@2.9.1))))(eslint-plugin-sonarjs@4.2.3(eslint@10.17.0(jiti@2.7.0)))(eslint-plugin-unicorn@68.0.0(eslint@10.17.0(jiti@2.7.0)))(eslint@10.17.0(jiti@2.7.0))(globals@17.15.0)(typescript-eslint@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)))':
     dependencies:
       zod: 4.6.7
     optionalDependencies:
