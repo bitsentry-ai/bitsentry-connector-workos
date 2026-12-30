@@ -261,7 +261,7 @@ const connector: DesktopCodeConnector = {
   type: "data_source",
   id: "workos",
   name: "WorkOS",
-  version: "0.1.0",
+  version: "0.2.0",
   description:
     "Manage WorkOS organizations, users, memberships, invitations, SSO, Directory Sync, Audit Logs, and Admin Portal links.",
   auth: {
